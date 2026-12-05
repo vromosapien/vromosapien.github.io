@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+  <h1>vromosapien | kewl stuff</h1>
+  <p>kewl stuff for you to check out! these are recent submissions by the community of vromosapien! old submissions go to the archives.</p>
+
+  <title>vromosapien | kewl stuff</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      box-sizing: border-box;
+      font-family: "Comic Sans MS", "Comic", "Chalkboard SE";
+      color: #000000;
+      background: linear-gradient(135deg, #ffffff, #0856ff);
+    }
+    h1 { text-align: center; }
+    .page-layout {
+      width: min(100%, 1100px);
+      display: grid;
+      grid-template-columns: minmax(150px, 1fr) minmax(280px, 2fr) minmax(150px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .side-panel, article, footer {
+      padding: 16px;
+      border: 2px solid #000;
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .side-panel h2, article h2 { margin-top: 0; }
+    .nav-buttons { display: grid; gap: 8px; }
+    .nav-buttons button { min-height: 36px; }
+    article { text-align: center; }
+    #portal-button { max-width: 100%; }
+    .content-section {
+      margin-bottom: 12px;
+      padding: 12px;
+      border: 2px solid #000;
+      background: rgba(255, 255, 255, 0.7);
+    }
+    .content-section h2 { margin: 0 0 10px; }
+    .art-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .artwork {
+      min-height: 80px;
+      display: grid;
+      place-items: end center;
+      padding: 6px;
+      box-sizing: border-box;
+      border: 1px solid #000;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .artwork { place-items: stretch; background: rgba(255, 255, 255, 0.35); }
+    .artwork img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    #music-player { display: block; width: 100%; margin-top: 10px; }
+    .document-list { margin: 0; padding-left: 20px; text-align: left; }
+    .document-list li { margin: 6px 0; }
+    footer {
+      width: min(100%, 1068px);
+      text-align: center;
+      box-sizing: border-box;
+    }
+    footer a { color: #000; margin: 0 8px; }
+    @media (max-width: 700px) {
+      .page-layout { grid-template-columns: 1fr; }
+      .side-panel { order: 2; }
+      article { order: 1; }
+      .right-panel { order: 3; }
+    }
+    
+  </style>
+  <main class="page-layout">
+    <nav class="side-panel" aria-label="Main navigation">
+      <h2>explore!</h2>
+<div class="nav-buttons">
+  <button onclick="location.href='index.html'" type="button">home</button>
+  <button onclick="location.href='submission.html'" type="button">submissions</button>
+  <button onclick="location.href='kewl-stuff.html'" type="button">kewl stuff</button>
+  <button onclick="location.href='archives.html'" type="button">the archives</button>
+  <button onclick="location.href='games.html'" type="button">games!!!</button>
+</div>
+    </div>
+    </nav>
+    <article>
+      <section class="content-section" aria-labelledby="art-heading">
+        <h2 id="art-heading">art gallery</h2>
+        <p>art by order: vroAlbum by machoDev. aerofishswim, Minecraft Complexes, - OlliPiX</p>
+        <div class="art-gallery">
+          <div class="artwork" role="img"><img src="images/vroAlbum1.gif"></div>
+          <div class="artwork" role="img"><img src="https://files.forminit.com/pg98wgpekkk/1796501817_aerofishswim.gif"></div>
+          <div class="artwork" role="img"><img src="https://files.forminit.com/pg98wgpekkk/1796502059_2026-11-26-113151.png"></div>
+          <div class="artwork" role="img"><img src="https://files.forminit.com/pg98wgpekkk/1796502103_2026-11-26-112837.png"></div>
+        </div>
+      </section>
+
+      <section class="content-section" aria-labelledby="music-heading">
+        <h2 id="music-heading">music player</h2>
+        <label for="music-file">choose an audio file:</label>
+        <label for="music-track">choose a track:</label>
+        <select id="music-track">
+          <option value="">choose a track</option>
+          <option value="music/Harpsistuck.mp3">harpsistuck - machoDev</option>
+        </select>
+        <audio id="music-player" controls>Your browser does not support audio playback.</audio>
+      </section>
+
+      <section class="content-section" aria-labelledby="reading-heading">
+        <h2 id="reading-heading">documents &amp; articles</h2>
+        <ul class="document-list">
+          <li><a href="">random article</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <script>
+    const musicTrack = document.getElementById('music-track');
+    const musicPlayer = document.getElementById('music-player');
+    musicTrack.addEventListener('change', () => {
+      if (!musicTrack.value) {
+        musicPlayer.removeAttribute('src');
+        musicPlayer.load();
+        return;
+      }
+      musicPlayer.src = musicTrack.value;
+      musicPlayer.load();
+    });
+  </script>
+</body>
+</html>
+  <footer>
+    <p>welcome to the footer. welcome, foot lover.</p>
+    <a href="#">about</a>
+    <a href="#">contact</a>
+    <a href="#">secret mode</a>
+    <p>made by machoDev! Copyright (c) 2026 machoDev. All Rights Reserved.</p>
+  </footer>
+  
