@@ -1,0 +1,198 @@
+<!-- Include Forminit SDK -->
+ <title>vromosapien | submissions</title>
+  <script src="https://forminit.com/sdk/v1/forminit.js"></script>
+<script src="https://forminit.com/sdk/v1/forminit.js"></script>
+</script>
+  <style>
+    body {
+      align-items: center;
+      box-sizing: border-box;
+      margin: 0;
+      font-family: "Comic Sans MS", "Comic", "Chalkboard SE";
+      color: #000000;
+      background: linear-gradient(135deg, #ff5100, #ffef08);
+    }
+    h1 { text-align: center; }
+    .page-layout {
+      width: min(100%, 1100px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .side-panel, article, footer {
+      padding: 16px;
+      border: 2px solid #000;
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .side-panel h2, article h2 { margin-top: 0; }
+    .nav-buttons { display: grid; gap: 8px; }
+    .nav-buttons button { min-height: 36px; }
+    article { text-align: center; }
+    #portal-button { max-width: 100%; }
+    footer {
+      width: 100%;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    footer a { color: #000; margin: 0 8px; }
+    @media (max-width: 700px) {
+      .page-layout { grid-template-columns: 1fr; }
+      .side-panel { order: 1; }
+      #contact-form { order: 2; }
+    }
+  </style>
+<h1 style="text-align: center;">vromosapien | submissions</h1>
+<h3 style="text-align: center;">submissions page! add games, articles, art, and music to the site! and even possibly be on the front page!</h3>
+<style>
+  #contact-form {
+    display: grid;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  #contact-form fieldset {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1rem;
+    padding: 1rem;
+    justify-items: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.521);
+  }
+
+  #contact-form legend {
+    font-weight: 600;
+    padding: 0 0.4rem;
+  }
+
+  #contact-form input:not([type="hidden"]),
+  #contact-form textarea,
+  #contact-form select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.65rem;
+    text-align: center;
+  }
+
+  #contact-form textarea,
+  #contact-form button,
+  #form-status {
+    grid-column: 1 / -1;
+  }
+
+  #contact-form button {
+    justify-self: center;
+    padding: 0.5rem 1rem;
+  }
+
+  #form-status {
+    text-align: center;
+  }
+</style>
+
+<main class="page-layout">
+    <nav class="side-panel" aria-label="Main navigation">
+      <h2>explore!</h2>
+<div class="nav-buttons">
+  <button onclick="location.href='index.html'" type="button">home</button>
+  <button onclick="location.href='submission.html'" type="button">submissions</button>
+  <button onclick="location.href='kewl-stuff.html'" type="button">kewl stuff</button>
+  <button onclick="location.href='archives.html'" type="button">the archives</button>
+  <button onclick="location.href='games.html'" type="button">games!!!</button>
+</div>
+</nav>
+
+<!-- Your Form -->
+<form id="contact-form" enctype="multipart/form-data">
+
+  <fieldset>
+    <legend>Your details</legend>
+    <!-- sender: who submitted the form -->
+    <input name="fi-sender-firstName" placeholder="First name" required />
+    <input name="fi-sender-lastName" placeholder="Last name" required />
+    <!-- Single-field alternative to firstName/lastName -->
+    <input name="fi-sender-fullName" placeholder="Preferred name (to display on front page)" required />
+    <input name="fi-sender-email" placeholder="Email" required />
+    <input name="fi-sender-company" placeholder="Company or Studio (optional)" />
+  </fieldset>
+  <input type="hidden" name="fi-sender-userId" value="ext_12345" />
+
+  <fieldset>
+    <legend>Project details</legend>
+    <!-- text: free-form answer, no validation -->
+    <textarea name="fi-text-message" placeholder="Message"></textarea>
+    <!-- select: single or multi choice -->
+    <select name="fi-select-plan" required>
+      <option value="game">Game</option>
+      <option value="article">Article</option>
+      <option value="art">Artwork</option>
+      <option value="music">Music</option>
+    </select>
+    <!-- url: validated as a URL -->
+    <input type="url" name="fi-url-website" placeholder="Your website (optional)" />
+  </fieldset>
+
+  <fieldset>
+    <legend>Add file or link</legend>
+    <!-- file: requires multipart/form-data (FormData uses it by default) -->
+    <input type="file" name="fi-file-resume" id="project-file" />
+  </fieldset>
+
+  <!-- tracking: auto-captured by the SDK from URL params and referrer -->
+
+  <button type="submit">Send</button>
+  <p id="form-status"></p>
+</form>
+
+<script>
+  const forminit = new Forminit();
+  const FORM_ID = "pg98wgpekkk";
+  const planSelect = document.querySelector('[name="fi-select-plan"]');
+  const projectFile = document.getElementById("project-file");
+
+  function updateFileFilter() {
+    const fileTypes = {
+      art: ".png,.jpg,.jpeg,.gif",
+      article: ".pdf,.txt,.docx",
+      music: ".mp3,.wav,.ogg,.flac",
+      game: ".html,.swf,.sb3, .zip",
+    };
+
+    projectFile.accept = fileTypes[planSelect.value];
+  }
+
+  planSelect.addEventListener("change", updateFileFilter);
+  updateFileFilter();
+
+  document.getElementById("contact-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const { data, error } = await forminit.submit(FORM_ID, formData);
+
+    const status = document.getElementById("form-status");
+
+    if (error) {
+      status.textContent = error.message;
+      return;
+    }
+
+    status.textContent = "Message sent successfully!";
+    e.target.reset();
+    updateFileFilter();
+  });
+</script>
+</main>
+  <footer>
+    <p>welcome to the footer. welcome, foot lover.</p>
+    <a href="#">about</a>
+    <a href="#">contact</a>
+    <a href="#">secret mode</a>
+    <p>made by machoDev! Copyright (c) 2026 machoDev. All Rights Reserved.</p>
+  </footer>
