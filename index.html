@@ -128,6 +128,45 @@
         <p>tuffest thing ever -machoDev</p>
         <img src="https://files.forminit.com/pg98wgpekkk/1796501817_aerofishswim.gif" alt="OlliPiX">  
         <p>aerofishswim made by OlliPiX! shoutout to him for being the first ever uploader on vromosapien! check out his other things at the kewl stuff page!</p>       
+⚡️<img id="charge-shield" alt="charge" style="cursor: pointer;">
+
+<script>
+  const domain = "https://" + "countapi.mileshilliard.com";
+  const shieldPath = "/api/v1/get/vro_charge1/shield?text=charge&bgcolor=fc6000&textcolor=ffffff&style=plastic";
+  const hitPath = "/api/v1/hit/vro_charge1";
+  const storageKey = "charged_vro_charge1";
+
+  const shield = document.getElementById("charge-shield");
+  shield.src = domain + shieldPath;
+
+  // Check if this viewer already clicked
+  if (localStorage.getItem(storageKey)) {
+    shield.style.cursor = "default";
+    shield.style.opacity = "0.75";
+  }
+
+  shield.addEventListener("click", () => {
+    // Stop immediately if they already clicked
+    if (localStorage.getItem(storageKey)) return;
+
+    // Lock right away to prevent fast double-clicks
+    localStorage.setItem(storageKey, "true");
+    shield.style.cursor = "default";
+    shield.style.opacity = "0.75";
+
+    fetch(domain + hitPath)
+      .then(() => {
+        shield.src = domain + shieldPath + "&t=" + Date.now();
+      })
+      .catch(() => {
+        // Unlock if the network request failed
+        localStorage.removeItem(storageKey);
+        shield.style.cursor = "pointer";
+        shield.style.opacity = "1";
+      });
+  });
+</script>
+
       </div>
     </article>
     <aside class="side-panel right-panel">
