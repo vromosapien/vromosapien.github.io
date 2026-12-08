@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/zero-md@3?register"></script>
+</head>
+<body>
+  <zero-md id="md-container"></zero-md>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const mdFile = params.get('src');
+    if (mdFile) {
+      document.getElementById('md-container').setAttribute('src', mdFile);
+    }
+  </script>
+</body>
+</html>
