@@ -22,9 +22,16 @@
     .page-layout {
       width: min(100%, 1100px);
       display: grid;
-      grid-template-columns: minmax(150px, 1fr) minmax(280px, 2fr) minmax(150px, 1fr);
+      grid-template-columns: minmax(150px, 1fr) minmax(280px, 2fr);
       gap: 16px;
       align-items: start;
+    }
+    .side-panel {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
+    .page-layout article {
+      grid-column: 2;
     }
     .side-panel, article, footer {
       padding: 16px;
@@ -61,7 +68,63 @@
   <button onclick="location.href='games.html'" type="button">games!!!</button>
 </div>
 </nav>
-<h3>no games yet... but you can help! click the submissions button to upload your own games to vromosapien!</h3>
-  <button onclick="location.href='games/DAWcho Classic/index.html'" type="button">Play DAWcho Classic</button>
+<article>
+<h3>DAWcho by machoDev</h3>
+
+<button id="game-toggle-btn-dawcho" type="button" aria-expanded="false" aria-controls="game-dawcho">Load DAWcho by machoDev</button>
+<iframe id="game-dawcho" src="games/DAWcho Classic/index.html" width="450" height="360" allow="fullscreen" hidden></iframe>
+
+<p id="game-dawcho-description">How 2 play: Use it like a DAW. There's drum mode and piano roll. KONAMI CODE.</p><button id="fullscreen-btn-dawcho" type="button" hidden>⛶ Fullscreen</button>
+
+<script>
+  const dawchoIframe = document.getElementById("game-dawcho");
+  const dawchoToggleBtn = document.getElementById("game-toggle-btn-dawcho");
+  const dawchoFullscreenBtn = document.getElementById("fullscreen-btn-dawcho");
+
+  dawchoToggleBtn.addEventListener("click", () => {
+    dawchoIframe.hidden = !dawchoIframe.hidden;
+    dawchoFullscreenBtn.hidden = dawchoIframe.hidden;
+    dawchoToggleBtn.textContent = dawchoIframe.hidden ? "Show game" : "Hide game";
+    dawchoToggleBtn.setAttribute("aria-expanded", String(!dawchoIframe.hidden));
+  });
+
+  dawchoFullscreenBtn.addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+      dawchoIframe.requestFullscreen();
+    } else {
+      document.exitFullscreen();
+    }
+  });
+</script>
+</article>
+<article>
+<h3>DAWchoDance by machoDev</h3>
+
+<button id="game-toggle-btn-dance" type="button" aria-expanded="false" aria-controls="game-dance">Load DAWchoDance by machoDev</button>
+<iframe id="game-dance" src="games/DAWchoDance/index.html" width="450" height="360" allow="fullscreen" hidden></iframe>
+
+<p id="game-dance-description">How 2 play: watch DAWcho dance to the beat! you can make him dance xooper fast or slowity slow slow.</p><button id="fullscreen-btn-dance" type="button" hidden>⛶ Fullscreen</button>
+
+<script>
+  const danceIframe = document.getElementById("game-dance");
+  const danceToggleBtn = document.getElementById("game-toggle-btn-dance");
+  const danceFullscreenBtn = document.getElementById("fullscreen-btn-dance");
+
+  danceToggleBtn.addEventListener("click", () => {
+    danceIframe.hidden = !danceIframe.hidden;
+    danceFullscreenBtn.hidden = danceIframe.hidden;
+    danceToggleBtn.textContent = danceIframe.hidden ? "Show game" : "Hide game";
+    danceToggleBtn.setAttribute("aria-expanded", String(!danceIframe.hidden));
+  });
+
+  danceFullscreenBtn.addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+      danceIframe.requestFullscreen();
+    } else {
+      document.exitFullscreen();
+    }
+  });
+</script>
+</article>
   </body>
 </head>
